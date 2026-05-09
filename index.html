@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taskflow</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="container">
+
+    <header class="header">
+      <div class="header-top">
+        <span class="logo-mark">✦</span>
+        <h1 class="title">Taskflow</h1>
+      </div>
+      <p class="subtitle">Your tasks, beautifully managed.</p>
+
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-num" id="total-count">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" id="done-count">0</span>
+          <span class="stat-label">Done</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" id="pending-count">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </header>
+
+    <section class="input-section">
+      <div class="input-wrap">
+        <span class="input-icon">＋</span>
+        <input
+          type="text"
+          id="task-input"
+          class="task-input"
+          placeholder="Add a new task..."
+          maxlength="120"
+          autocomplete="off"/>
+
+        <button id="add-btn" class="add-btn" aria-label="Add task">
+          <span>Add</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <nav class="filter-tabs" role="tablist">
+      <button class="tab active" data-filter="all" role="tab">All</button>
+      <button class="tab" data-filter="pending" role="tab">⏳ Pending</button>
+      <button class="tab" data-filter="completed" role="tab">✅ Done</button>
+    </nav>
+
+    <section class="task-section">
+      <ul class="task-list" id="task-list" aria-live="polite"></ul>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <span class="empty-icon">🌿</span>
+        <p class="empty-title">Nothing here yet</p>
+        <p class="empty-sub">Add a task above to get started</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button class="clear-btn" id="clear-completed-btn">
+        🗑️ Clear completed
+      </button>
+      <span class="footer-hint">Press <kbd>Enter</kbd> to add</span>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
